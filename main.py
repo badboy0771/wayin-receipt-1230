@@ -87,7 +87,8 @@ def whole(receipt):
     return (isinstance(receipt, str)
             and 1 <= len(receipt) <= 400
             and receipt.count('"') >= 2
-            and receipt.count("out of 100") == 2
+            and "out of 100" in receipt
+            and "after my answer" in receipt
             and any(ch.isdigit() for ch in receipt))
 
 
